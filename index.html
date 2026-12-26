@@ -154,7 +154,7 @@
     // Troque o número abaixo pelo PIN de 4 dígitos que você preferir
     const ADMIN_PIN = "1989";
     // Se tiver um endpoint externo que valida tokens em JSON, coloque aqui para bloquear entre celulares
-    const CATRACA_URL = "";
+    const CATRACA_URL = "https://script.google.com/macros/s/AKfycbzx3rOrFBCOVHjnqpWPFDHID4D0SiD9qocYLnggL_1EQbbwR0XoEfqnu1ykt3jQ1IbT/exec";
 
     const params = new URLSearchParams(window.location.search);
     const token = (params.get("c") || "PADRAO").trim().toUpperCase();
