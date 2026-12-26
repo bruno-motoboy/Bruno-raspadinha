@@ -151,6 +151,8 @@
 
   <script>
     const PHONE = "5516997075750";
+    // Troque o número abaixo pelo PIN de 4 dígitos que você preferir
+    const ADMIN_PIN = "1989";
     // Se tiver um endpoint externo que valida tokens em JSON, coloque aqui para bloquear entre celulares
     const CATRACA_URL = "";
 
@@ -288,9 +290,18 @@
     let taps = 0;
     document.getElementById("brandTitle").addEventListener("click", () => {
       if (++taps >= 5) {
-        const p = document.getElementById("adminPanel");
-        p.style.display = p.style.display === "block" ? "none" : "block";
         taps = 0;
+        const p = document.getElementById("adminPanel");
+        if (p.style.display === "block") {
+          p.style.display = "none";
+          return;
+        }
+        const entered = prompt("Digite o PIN de acesso:");
+        if (entered === ADMIN_PIN) {
+          p.style.display = "block";
+        } else if (entered !== null) {
+          alert("PIN incorreto.");
+        }
       }
     });
 
